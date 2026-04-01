@@ -81,25 +81,51 @@ export function getCurrentMonthRange(): DateRange {
   };
 }
 
-export function getLast30DaysRange(): DateRange {
-  const to = new Date();
-  const from = new Date(to.getTime() - 30 * 24 * 60 * 60 * 1000);
+export function getCurrentWeekRange(): DateRange {
+  const now = new Date();
+  const day = now.getDay();
+  const diffToMonday = day === 0 ? -6 : 1 - day;
+  const from = new Date(now);
+  from.setDate(now.getDate() + diffToMonday);
+  from.setHours(0, 0, 0, 0);
+
+  const to = new Date(from);
+  to.setDate(from.getDate() + 6);
+  to.setHours(23, 59, 59, 999);
+
   return {
     from,
     to,
-    label: 'Last 30 days',
+    label: 'This week',
   };
 }
 
-export function getAllTimeRange(events: CursorEvent[]): DateRange {
-  if (events.length === 0) {
-    return { from: new Date(0), to: new Date(), label: 'All time' };
-  }
-  const timestamps = events.map((e) => new Date(e.timestamp).getTime());
+export function getLastMonthRange(): DateRange {
+  const now = new Date();
+  const from = new Date(now.getFullYear(), now.getMonth() - 1, 1, 0, 0, 0, 0);
+  const to = new Date(now.getFullYear(), now.getMonth(), 0, 23, 59, 59, 999);
+
   return {
-    from: new Date(Math.min(...timestamps)),
-    to: new Date(Math.max(...timestamps)),
-    label: 'All time',
+    from,
+    to,
+    label: from.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+  };
+}
+
+export function getLastWeekRange(): DateRange {
+  const currentWeek = getCurrentWeekRange();
+  const from = new Date(currentWeek.from);
+  from.setDate(from.getDate() - 7);
+  from.setHours(0, 0, 0, 0);
+
+  const to = new Date(currentWeek.to);
+  to.setDate(to.getDate() - 7);
+  to.setHours(23, 59, 59, 999);
+
+  return {
+    from,
+    to,
+    label: 'Last week',
   };
 }
 

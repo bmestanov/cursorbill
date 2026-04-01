@@ -4,7 +4,7 @@ import { UsageSummary, DateRange } from './types';
 import { formatCost, formatTokens } from './costCalculator';
 import { exportCSV, exportJSON } from './exporter';
 
-export type DashboardPeriod = 'billing' | 'month' | '30days' | 'alltime';
+export type DashboardPeriod = 'month' | 'week' | 'lastMonth' | 'lastWeek';
 
 export interface DashboardState {
   summary: UsageSummary | null;
@@ -441,10 +441,10 @@ function buildHtml(state: DashboardState): string {
 
 function buildPeriodTabs(active: DashboardPeriod): string {
   const tabs: Array<[DashboardPeriod, string]> = [
-    ['billing', 'Billing Period'],
     ['month', 'This Month'],
-    ['30days', 'Last 30 Days'],
-    ['alltime', 'All Time'],
+    ['week', 'This Week'],
+    ['lastMonth', 'Last Month'],
+    ['lastWeek', 'Last Week'],
   ];
   return tabs.map(([id, label]) =>
     `<button class="period-tab ${active === id ? 'active' : ''}" data-period="${id}">${label}</button>`

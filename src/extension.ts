@@ -4,10 +4,10 @@ import {
   readEvents,
   resolveDataPath,
   filterByDateRange,
-  getBillingPeriodRange,
   getCurrentMonthRange,
-  getLast30DaysRange,
-  getAllTimeRange,
+  getCurrentWeekRange,
+  getLastMonthRange,
+  getLastWeekRange,
   watchEvents,
   deleteProjectEvents,
 } from './eventStore';
@@ -177,10 +177,10 @@ function getConfig() {
 
 function getDateRange(period: DashboardPeriod, allEvents: ReturnType<typeof readEvents>): DateRange {
   switch (period) {
-    case 'billing': return getBillingPeriodRange(getConfig().billingCycleDay);
     case 'month': return getCurrentMonthRange();
-    case '30days': return getLast30DaysRange();
-    case 'alltime': return getAllTimeRange(allEvents);
+    case 'week': return getCurrentWeekRange();
+    case 'lastMonth': return getLastMonthRange();
+    case 'lastWeek': return getLastWeekRange();
   }
 }
 

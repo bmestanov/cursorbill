@@ -42,6 +42,18 @@ function estimateTokens(text) {
   return Math.ceil(text.length / 4);
 }
 
+function getWorkspaceRoots(input) {
+  if (Array.isArray(input.workspace_roots) && input.workspace_roots.length > 0) {
+    return input.workspace_roots;
+  }
+
+  if (process.env.CURSOR_PROJECT_DIR) {
+    return [process.env.CURSOR_PROJECT_DIR];
+  }
+
+  return [];
+}
+
 function buildEvent(hookName, input) {
   const base = {
     event: hookName,
@@ -49,7 +61,7 @@ function buildEvent(hookName, input) {
     model: input.model || 'unknown',
     conversation_id: input.conversation_id || null,
     generation_id: input.generation_id || null,
-    workspace_roots: input.workspace_roots || [],
+    workspace_roots: getWorkspaceRoots(input),
     cursor_version: input.cursor_version || null,
   };
 

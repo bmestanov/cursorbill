@@ -2,6 +2,10 @@
 
 Split your Cursor AI costs by project/repo — built for contractors who work across multiple clients.
 
+## Screenshot
+
+![CursorBill dashboard screenshot](assets/dashboard-screenshot.png)
+
 ## How it works
 
 CursorBill uses two mechanisms together:
